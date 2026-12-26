@@ -46,11 +46,12 @@ button:focus-visible{outline:2px solid var(--walnut);outline-offset:3px}
 .rows small,.note{font-size:14px;font-weight:400;color:var(--soft)}.rows button>div small{display:block;line-height:1.4}.dot{box-shadow:inset 0 0 0 1px #33281f22;width:36px;height:36px;border-radius:50%}
 .rows.two button{grid-template-columns:1fr}.five .rows button{min-height:52px}.five .dot{width:30px;height:30px}
 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sw button{padding:0;font-size:14px}.sw i{display:block;box-shadow:inset 0 0 0 1px #33281f2e;height:76px;border-radius:3px;margin-bottom:6px}
-.open{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{background:#33281f1c}}
 /* 溫度計：升溫和冷卻共用一條 */
 #gauge{position:absolute;right:46px;width:1px}#gauge[hidden]{display:none}
 #gauge::before{content:'';position:absolute;left:-38px;right:-38px;top:-48px;bottom:-16px;background:var(--tag);border-radius:2px;box-shadow:var(--tag-sh)}#gauge::after{content:'';position:absolute;inset:0;background:#33281f99}
-[data-phase=fire] #title,[data-phase=cool] #title{left:16px;padding:14px 5px 10px;background:var(--tag);border-radius:2px;box-shadow:var(--tag-sh)}
+/* 燒窯每一步的操作區一樣高，窯才不會上下跳 */
+:is([data-phase=fire],[data-phase=stoke],[data-phase=cool],[data-phase=ping],[data-phase=cooled]) #foot{display:flex;flex-direction:column;justify-content:flex-end;min-height:168px!important}
+:is([data-phase=fire],[data-phase=stoke],[data-phase=cool],[data-phase=ping],[data-phase=cooled]) #title{left:16px;padding:14px 5px 10px;background:var(--tag);border-radius:2px;box-shadow:var(--tag-sh)}
 #band{position:absolute;left:-13px;width:27px;background:#c9a58a8c;border:solid var(--ink);border-width:1px 0}
 #safe{position:absolute;left:-13px;width:27px;border-top:1px solid var(--ink)}#safe span{position:absolute;left:50%;transform:translateX(-50%);top:4px;z-index:1;background:#f2ebde;padding:0 2px;line-height:20px;white-space:nowrap;font-size:14px}
 #needle{position:absolute;left:-13px;width:27px;height:3px;margin-top:-1.5px;background:var(--ink)}#deg{position:absolute;left:50%;transform:translateX(-50%);top:-42px;font:500 19px/28px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -66,7 +67,7 @@ button:focus-visible{outline:2px solid var(--walnut);outline-offset:3px}
 .ends{position:absolute;left:0;right:0;display:flex;justify-content:space-between;font-size:16px;font-weight:500}.ends span:last-child{text-align:right}.ends small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .res{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.res h2{font:var(--title-w) calc(var(--title-s) + 1px)/1.3 var(--title);letter-spacing:.06em}.res b{font:500 30px/1 var(--body);font-variant-numeric:tabular-nums}.res b small{font-size:14px;font-weight:400;margin-left:3px}
 .fade:not(.in){pointer-events:none}.fade{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}.fade.in{opacity:1;transform:none}
-.facts{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:14px}
+.facts{display:grid;grid-template-columns:9fr 11fr;gap:2px 16px;border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:14px;line-height:1.6}.facts span{display:flex;white-space:nowrap}.facts small{flex:0 0 36px;font-size:14px;color:var(--soft)}.facts b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}.facts .bad{color:var(--warn)}
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 /* 紀錄本與作品卡 */
 dialog{margin:auto;padding:0;border:0;width:min(440px,100vw);height:min(100dvh,900px);max-width:none;max-height:none;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -74,7 +75,7 @@ dialog::backdrop{background:#2a1f1799}
 .dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px 24px;background:var(--paper)}.dh h2{font:var(--title-w) 21px/1.4 var(--title);letter-spacing:.06em}
 .page{display:grid;grid-template-columns:128px 1fr;gap:16px;margin:0 24px;padding:20px 0;border-top:1px solid var(--line);font:400 17px/1.6 var(--hand)}.page img{width:128px;height:120px;object-fit:cover;border-radius:2px}.page h3{font:inherit;font-weight:700;font-size:20px}.page .sws{display:flex;gap:6px;align-items:center;font-size:15px;margin-top:8px}.page .sws i{width:20px;height:20px;border-radius:50%}
 .pad24{padding:4px 24px 28px}.card{display:block;width:100%;border-radius:2px;box-shadow:0 1px 2px #33281f33,0 8px 22px #33281f22}
-@media(prefers-reduced-motion:reduce){.open,#ghost{animation:none!important}.fade{transition:none}}
+@media(prefers-reduced-motion:reduce){#ghost{animation:none!important}.fade{transition:none}}
 @media(max-height:700px){.sw i{height:58px}.rows button{min-height:54px}.five .rows button{min-height:46px}.pad{min-height:58px}}
 
 </style>
@@ -103,8 +104,11 @@ dialog::backdrop{background:#2a1f1799}
     trim: { rate: 0.29, okTop: 0.34, okBottom: 0.16, hole: 0.07 },
     dip: { rate: 0.30 }, spray: { rate: 1.5, reach: 0.16 },
     thick: { lo: 0.36, hi: 0.72 },              // 釉的厚薄：低於 lo 太薄，高於 hi 太厚
-    fire: { ramp: 7, end: 10, top: 1225, up: 235, down: -150, lag: 0.22, overLimit: 2, mature: 1150 },
-    cool: { tau: 3.1, safe: 200 },
+    // 升溫：框照 path（秒, 度）走，先慢、再快、最後持溫；離框太遠太久，顏色會不勻
+    fire: { path: [[0, 130], [2.2, 330], [5.6, 980], [7.6, 1215], [11, 1215]], half: [110, 65], end: 11, up: 235, down: -110, lag: 0.22, overLimit: 2, mature: 1150, stray: 4.5, again: 6 },
+    // 冷卻：放著等會慢慢涼；按住開一條縫涼得快，但碗會繃緊，繃到 1 就裂。越燙越容易裂
+    cool: { tau: 3.4, vent: 1.0, safe: 200, tense: [0.8, 1.4], relax: 0.8, grace: 0.6 },
+    enough: 0.35,                               // 拉到幾成高，才可以說「就這樣吧」
   };
   const BANDS = 16; // 噴槍：碗身由下到上分成 16 段，各自記厚度
 
@@ -150,11 +154,11 @@ dialog::backdrop{background:#2a1f1799}
       p: 0, speed: 0, strain: 0, bumps: new Array(24).fill(0), collapsed: false,
       wall: 1, hole: false,
       want: null, glaze: null, method: null, coat: new Array(BANDS).fill(0), applied: 0, sprayY: 0.5,
-      temp: 20, rate: 0, peak: 20, over: 0, hot: false, openedAt: null,
+      temp: 20, rate: 0, peak: 20, over: 0, hot: false, stray: 0, again: false, tense: 0, openedAt: null,
       result: null, last: null,
     };
   }
-  const go = (g, phase) => { g.phase = phase; g.t = 0; g.last = null; g.events.push(phase); };
+  const go = (g, phase) => { g.phase = phase; g.t = 0; g.last = null; g.begun = false; g.events.push(phase); };
   const finish = (g) => { g.result = judge(g); go(g, 'reveal'); };
 
   // 按鈕類的動作
@@ -163,8 +167,12 @@ dialog::backdrop{background:#2a1f1799}
     want(g, id) { if (g.phase === 'want' && glaze(id)) { g.want = id; go(g, 'pick'); } },
     pick(g, id) { if (g.phase === 'pick' && buckets(g).includes(id)) { g.glaze = id; go(g, 'method'); } },
     method(g, m) { if (g.phase === 'method') { g.method = m; go(g, 'apply'); } },
-    glazed(g) { if (g.phase === 'apply' && thickness(g) > 0.02) go(g, 'coated'); },
-    open(g) { if (g.phase === 'cool') { g.openedAt = Math.round(g.temp); finish(g); } },
+    glazed(g) { if (g.phase === 'apply') go(g, 'coated'); },           // 沒噴也可以進窯，就是素的
+    enough(g) {                                                         // 就這樣吧：帶著缺陷往下走
+      if (g.phase === 'pull' && g.p >= TUNE.enough) go(g, 'flip'); else if (g.phase === 'trim') go(g, 'trimmed'); else if (g.phase === 'stoke') cooling(g);
+    },
+    more(g) { if (g.phase === 'stoke') { g.again = true; go(g, 'fire'); } }, // 再添一次柴，只有一次
+    open(g) { if (g.phase === 'cooled') { g.openedAt = Math.round(g.temp); finish(g); } },
   };
 
   // 三桶釉：一定有對的那桶，另外兩桶依「第幾窯」輪替
@@ -175,12 +183,16 @@ dialog::backdrop{background:#2a1f1799}
     out.splice((k * 2 + rest.indexOf(rest[k % 4])) % 3, 0, g.want);
     return out;
   }
+  // 拉到哪裡停手，就做成什麼
+  const form = (p) => (p >= 0.92 ? '碗' : p >= 0.7 ? '深碗' : p >= 0.45 ? '杯子' : '小缽');
   const thickness = (g) => g.coat.reduce((a, b) => a + b, 0) / BANDS;
 
-  const band = (t) => {
-    const F = TUNE.fire, k = clamp(t / F.ramp), mid = lerp(130, F.top, k), half = lerp(95, 45, k);
+  const band = (t, again) => {
+    const F = TUNE.fire, K = F.path; if (again) t = F.end; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+    const mid = lerp(K[i][1], K[i + 1][1], clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0]))), half = lerp(F.half[0], F.half[1], clamp(t / 7.6));
     return { lo: mid - half, hi: mid + half };
   };
+  const cooling = (g) => { g.t0 = g.temp; go(g, g.temp <= TUNE.cool.safe ? 'cooled' : 'cool'); };
 
   // 每一格時間推進一次。input = { down, x, y }，x、y 都除以畫面高度
   function step(g, dt, input) {
@@ -195,6 +207,7 @@ dialog::backdrop{background:#2a1f1799}
       if (down) g.knead = Math.min(1, g.knead + dt / TUNE.knead);
       if (g.knead >= 1) go(g, 'center');
     } else if (g.phase === 'center') {
+      if (!g.begun && !(g.begun = down)) g.t = 0; // 手碰到土才開始計時
       const C = TUNE.center, calm = 1 - 0.45 * g.gauge;
       // 土會先偏一邊、停一下，再甩到另一邊；手按著不動是過不了的
       const drift = C.drift * calm * (Math.tanh(1.9 * Math.sin(g.t * 1.3 + 0.35)) + 0.12 * Math.sin(g.t * 4.3));
@@ -242,16 +255,25 @@ dialog::backdrop{background:#2a1f1799}
     } else if (g.phase === 'coated') {
       if (g.t > 0.9) go(g, 'fire');
     } else if (g.phase === 'fire') {
-      const F = TUNE.fire;
+      if (!g.begun && !(g.begun = down)) { g.t = 0; return g; } // 第一次加火才開始計時
+      const F = TUNE.fire, b = band(g.t, g.again);
       g.rate += ((down ? F.up : F.down) - g.rate) * (1 - Math.exp(-dt / F.lag));
       g.temp = clamp(g.temp + g.rate * dt, 20, 1320);
-      if (g.temp <= 20 && g.rate < 0) g.rate = 0;
       g.peak = Math.max(g.peak, g.temp);
-      if (g.temp > band(g.t).hi) g.over += dt;
+      if (g.temp > band(F.end).hi) g.over += dt;
       if (g.over >= F.overLimit) g.hot = true;
-      if (g.t >= F.end) { g.t0 = g.temp; go(g, 'cool'); }
+      if (!g.again) g.stray += clamp(Math.max(b.lo - g.temp, g.temp - b.hi) / 160) * dt;
+      const ripe = g.peak >= F.mature, out = !down && g.temp <= 20 && g.t > 0.5; // out：火熄了
+      if (g.again) { if (ripe || out || g.t >= F.again) cooling(g); }
+      else if (g.t >= F.end || out) { if (ripe) cooling(g); else go(g, 'stoke'); }
     } else if (g.phase === 'cool') {
-      g.temp = 20 + (g.t0 - 20) * Math.exp(-g.t / TUNE.cool.tau);
+      const C = TUNE.cool, heat = clamp((g.temp - C.safe) / 1000);
+      if (pressed && g.t > C.grace) g.venting = true; if (!down) g.venting = false;
+      g.temp = 20 + (g.temp - 20) * Math.exp(-dt / (g.venting ? C.vent : C.tau));
+      g.tense = Math.max(0, g.tense + (g.venting ? lerp(C.tense[0], C.tense[1], heat) : -C.relax) * dt);
+      if (g.tense >= 1) { g.openedAt = Math.round(g.temp); go(g, 'ping'); } else if (g.temp <= C.safe) go(g, 'cooled');
+    } else if (g.phase === 'ping') {
+      if (g.t > 1.1) finish(g);
     }
     return g;
   }
@@ -262,9 +284,9 @@ dialog::backdrop{background:#2a1f1799}
     burst: { label: '爆掉', why: '練土偷懶留下氣泡，又燒過頭。', title: '氣泡炸彈客', cut: 80 },
     hole: { label: '穿洞', why: '修坯修過頭。', title: '穿洞修坯師', cut: 20 },
     crack: { label: '裂開', why: '練土偷懶，氣泡還在土裡。', title: '裂縫收藏家', cut: 25 },
-    cold: { label: '冷裂', why: '還沒涼就開窯。', title: '急性子窯主', cut: 25 },
+    cold: { label: '冷裂', why: '還很燙，窯門的縫就開太久。', title: '急性子窯主', cut: 25 },
     run: { label: '流釉黏板', why: '釉上太厚，又燒過頭。', title: '流釉藝術家', cut: 18 },
-    raw: { label: '沒燒熟', why: '溫度一直太低。', title: '半生不熟', cut: 12 },
+    raw: { label: '沒燒熟', why: '溫度一直太低。', title: '半生不熟', cut: 28 },
     hot: { label: '過溫', why: '溫度超過目標太久，顏色燒深了。', title: '火力全開', cut: 8 },
   };
   function judge(g) {
@@ -279,29 +301,54 @@ dialog::backdrop{background:#2a1f1799}
     if (raw) faults.push('raw');
     if (g.hot && !faults.includes('burst') && !faults.includes('run')) faults.push('hot');
 
-    const tone = th < T.thick.lo ? 'thin' : th > T.thick.hi ? 'thick' : 'even';
-    let color = g.hot ? z.over : raw ? z.under : z.fit;
+    const tone = th < 0.02 ? 'bare' : th < T.thick.lo ? 'thin' : th > T.thick.hi ? 'thick' : 'even';
+    const even = Math.min(g.again ? 0.5 : 1, clamp(1 - g.stray / T.fire.stray)); // 補燒過的最多一半。 火候：跟著框走得多準
+    const fired = g.hot ? z.over : raw ? z.under : mix(z.fit, z.under, 0.6 * (1 - even));
+    let color = fired;
+    if (tone === 'bare') color = CLAY;
     if (tone === 'thin') color = mix(color, CLAY, clamp((T.thick.lo - th) / T.thick.lo) * 0.6 + 0.12);
     if (tone === 'thick') color = mix(color, '#2b2622', clamp((th - T.thick.hi) / (1 - T.thick.hi)) * 0.28 + 0.06);
     const sim = g.free ? null : similarity(glaze(g.want).fit, color);
-    const spread = Math.sqrt(g.coat.reduce((a, c) => a + (c - th) ** 2, 0) / BANDS) / Math.max(th, 0.05);
-    const shape = clamp(1 - 0.3 * g.skew - 0.2 * Math.max(...g.bumps) - (g.method === 'spray' ? 0.15 * clamp(spread - 0.2) : 0));
-    const score = g.free ? null : Math.round(clamp(sim * shape - faults.reduce((a, f) => a + FAULTS[f].cut, 0), 0, 100));
+    const spread = Math.sqrt(g.coat.reduce((a, c) => a + (c - th) ** 2, 0) / BANDS) / Math.max(th, 0.05), patchy = g.method === 'spray' && th >= 0.02 ? clamp(spread - 0.2) : 0;
+    const short = 1 - g.p, heavy = clamp((g.wall - T.trim.okTop) / (1 - T.trim.okTop)), bump = Math.max(...g.bumps);
+    const flaw = 0.3 * g.skew + 0.2 * bump + 0.3 * short + 0.12 * heavy, shape = clamp(1 - flaw - 0.15 * patchy);
+    const cut = (...f) => faults.reduce((a, k) => a + (f.includes(k) ? FAULTS[k].cut : 0), 0);
+    const score = g.free ? null : Math.round(clamp(sim * shape - cut(...faults), 0, 100));
+    // 分數扣在哪：四項加起來就是 100 減掉分數（扣到 0 為止）
+    const kind = form(g.p), other = kind !== '碗', bad = [!g.free && other && `變${kind}`, faults.includes('hole') && '破洞', faults.includes('crack') && '裂了', g.skew > 0.15 && '歪', bump > 0.3 && '鼓起', heavy > 0.1 && '底厚'].filter(Boolean).slice(0, 2).join('、');
+    const parts = [
+      ['配方', g.free ? z.name : g.glaze === g.want ? '對了' : `拿到${z.name}`],
+      ['釉', faults.includes('run') ? '太厚，流了' : { bare: '沒上', thin: '太薄', thick: '太厚', even: patchy > 0.15 ? '不勻' : '剛好' }[tone]],
+      ['火候', faults.includes('burst') ? '過頭，爆了' : g.hot ? '過頭' : raw ? '沒燒熟' : faults.includes('cold') ? '冷太快' : g.again ? '補燒過' : even < 0.8 ? '忽高忽低' : '剛好'],
+      ['器形', bad || (g.free ? kind : '很勻')],
+    ];
+    if (!g.free) {
+      const s1 = similarity(glaze(g.want).fit, z.fit), s2 = tone === 'bare' ? s1 : similarity(glaze(g.want).fit, fired);
+      const loss = [100 - s1, s2 - sim + sim * 0.15 * patchy + cut('run'), s1 - s2 + cut('burst', 'raw', 'hot', 'cold'), sim * (1 - shape - 0.15 * patchy) + cut('hole', 'crack')];
+      for (const i of [1, 2, 3]) if (loss[i] < 0) { loss[0] = Math.max(0, loss[0] + loss[i]); loss[i] = 0; } // 選錯釉又剛好燒得像，算在配方那項
+      const n = loss.map(Math.round); if (score > 0) n[n.indexOf(Math.max(...n))] += 100 - score - n.reduce((a, b) => a + b, 0); // 四捨五入的零頭
+      n.forEach((v, i) => parts[i].push(v));
+    }
 
     let title, why;
-    if (faults.length) { title = FAULTS[faults[0]].title; why = FAULTS[faults[0]].why; }
+    if (faults.length) { title = FAULTS[faults[0]].title; why = faults[0] === 'raw' && !g.free && g.glaze === g.want ? '配方對了，是溫度沒燒透。' : FAULTS[faults[0]].why; }
+    else if (tone === 'bare') { title = '素顏出窯'; why = '一滴釉都沒上，燒出來是土的顏色。'; }
     else if (!g.free && sim < 60 && g.glaze !== g.want) { title = '色盲窯主'; why = `想要${glaze(g.want).name}，選到的是另一桶釉。`; }
     else if (tone === 'thin') { title = '惜釉如金'; why = '釉上得太薄，土色透出來了。'; }
     else if (tone === 'thick') { title = '厚釉派'; why = '釉上得太厚，顏色沉下去了。'; }
+    else if (!g.free && other) { title = '見好就收'; why = `拉到一半就停手，碗變成了${kind}。`; }
+    else if (heavy > 0.3) { title = '很有份量'; why = '底沒修，拿起來沉甸甸的。'; }
     else if (g.skew > 0.3) { title = '歪得有個性'; why = '中心沒定好，碗是歪的。'; }
-    else if (g.free) { title = `自在${z.name}`; why = '沒有目標，燒出什麼就是什麼。'; }
+    else if (g.free) { title = `自在${z.name}${{ 碗: '', 深碗: '深碗', 杯子: '杯', 小缽: '缽' }[kind]}`; why = '沒有目標，燒出什麼就是什麼。'; }
     else if (score >= 90) { title = '完美窯變'; why = '每一步都做對了。'; }
-    else if (sim < 90) { title = '差一點點'; why = `想要${glaze(g.want).name}，選到的是另一桶釉。`; }
+    else if (g.glaze !== g.want) { title = '差一點點'; why = `想要${glaze(g.want).name}，選到的是另一桶釉。`; }
+    else if (g.again) { title = '死灰復燃'; why = '差點燒不熟，又添了一次柴救回來。'; }
+    else if (even < 0.8) { title = '火候還差一點'; why = '溫度忽高忽低，顏色沒有燒透。'; }
     else { title = '穩穩的一窯'; why = '顏色對了，碗壁還可以更勻。'; }
-    return { faults, score, sim, shape, color, title, why, thick: th, tone };
+    return { faults, score, sim, shape, color, title, why, thick: th, tone, even, parts };
   }
 
-  root.RULES = { TUNE, GLAZES, FAULTS, BANDS, CLAY, glaze, newGame, step, act, buckets, band, thickness, judge, mix, similarity, clamp, lerp, hex2rgb };
+  root.RULES = { TUNE, GLAZES, FAULTS, BANDS, CLAY, glaze, newGame, step, act, buckets, band, form, thickness, judge, mix, similarity, clamp, lerp, hex2rgb };
   if (typeof module !== 'undefined') module.exports = root.RULES;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -519,11 +566,11 @@ window.PHOTOS = {
   function write(d) { for (;;) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { const old = [...d.entries].reverse().find((e) => e.img); if (!old) return false; old.img = null; } } } // 空間滿了先丟最舊的照片，文字留著
   function add(g, img) {
     const d = read(), r = g.result, t = new Date(), p = (n) => String(n).padStart(2, '0'); d.count++;
-    const e = { n: d.count, date: `${t.getFullYear()}.${p(t.getMonth() + 1)}.${p(t.getDate())}`, free: g.free, want: g.want, glaze: g.glaze, method: g.method, sec: +g.applied.toFixed(1), tone: r.tone, peak: g.glaze ? Math.round(g.peak) : null, opened: g.openedAt, early: g.openedAt > RULES.TUNE.cool.safe, faults: r.faults, title: r.title, why: r.why, score: r.score, sim: r.sim, color: r.color, img };
+    const e = { n: d.count, date: `${t.getFullYear()}.${p(t.getMonth() + 1)}.${p(t.getDate())}`, free: g.free, want: g.want, glaze: g.glaze, method: g.method, sec: +g.applied.toFixed(1), tone: r.tone, peak: g.glaze ? Math.round(g.peak) : null, opened: g.openedAt, again: g.again, early: g.openedAt > RULES.TUNE.cool.safe, faults: r.faults, title: r.title, why: r.why, score: r.score, sim: r.sim, color: r.color, img };
     d.entries.unshift(e); write(d); return e;
   }
-  const TONE = { thin: '太薄', even: '剛好', thick: '太厚' };
-  const facts = (e) => e.glaze ? [G(e.glaze).mix, `${e.method === 'dip' ? '浸泡' : '噴釉'} ${e.sec} 秒，厚薄${TONE[e.tone]}`, `最高 ${e.peak}°C`, e.early ? `提早開窯（還有 ${e.opened}°C）` : '等涼了才開窯'] : ['還沒上釉就塌了'];
+  const TONE = { bare: '沒上釉', thin: '厚薄太薄', even: '厚薄剛好', thick: '厚薄太厚' };
+  const facts = (e) => e.glaze ? [G(e.glaze).mix, `${e.method === 'dip' ? '浸泡' : '噴釉'} ${e.sec} 秒，${TONE[e.tone]}`, `最高 ${e.peak}°C${e.again ? '，添過一次柴' : ''}`, e.early ? `縫開太久，${e.opened}°C 就裂了` : '等涼了才開窯'] : ['還沒上釉就塌了'];
   const page = (e) => `<article class="page"><div>${e.img ? `<img src="${e.img}" alt="第 ${e.n} 窯的成品">` : ''}</div><div><h3>第 ${e.n} 窯　${e.title}</h3>${facts(e).map((f) => `<div>${f}</div>`).join('')}${e.color ? `<div class="sws">${e.free ? '自由做' : `<i style="background:${G(e.want).fit}"></i>想要${G(e.want).name}`}　<i style="background:${e.color}"></i>燒出來</div>` : ''}<div>${e.why}</div></div></article>`;
 
   function card(e, photo) { // 展覽作品卡：1080×1440，文字都由程式排版
@@ -548,50 +595,55 @@ window.PHOTOS = {
   const font = new URLSearchParams(location.search).get('font'); if (font) document.documentElement.dataset.font = font;
   const stage = Stage($('stage')); if (!stage) { foot.innerHTML = '<p>這個瀏覽器太舊，畫不出立體的碗。請更新系統，或換 Safari、Chrome 開啟。</p>'; return; }
 
-  let g = null, phase = 'home', since = 0, spin = 0, inp = { down: false, x: 0, y: 0 }, touchY = null, downY = 0, W = 1, H = 1, avail = [60, 400], el = {}, cut = 1, entry = null, shown = { p: 0, frac: 0.4, dip: 0, opened: 0 }, touched = false, games = 0, keep = 0;
+  let g = null, phase = 'home', since = 0, spin = 0, inp = { down: false, x: 0, y: 0 }, touchY = null, downY = 0, W = 1, H = 1, avail = [60, 400], el = {}, cut = 1, entry = null, shown = { p: 0, frac: 0.4, dip: 0, vent: 0 }, touched = false, games = 0, keep = 0;
   const pct = (v) => (clamp(v) * 100).toFixed(2) + '%';
 
   // ── 下方操作區：每個步驟一份
   const meter = (zone, labels, bad) => `<div class="meter">${bad ? `<div class="bad" style="left:${bad[0]}%;width:${bad[1]}%"></div>` : ''}<div class="zone" style="left:${zone[0]}%;width:${zone[1]}%"></div><div class="pin" data-k="pin"></div></div><div class="lab">${labels.map(([x, t]) => `<span style="left:${x}%">${t}</span>`).join('')}</div>`;
   const hint = (t) => `<p class="hint" data-k="hint">${t}</p>`, prog = '<div class="prog"><i data-k="prog"></i></div>';
   const times = (id) => { const n = LOG.read().entries.filter((e) => e.glaze === id).length; return n ? `<small>燒過 ${n} 次</small>` : ''; };
+  const enough = '<div style="text-align:center"><button class="link" data-act="enough" data-k="enough">就這樣吧</button></div>'; // 帶著缺陷往下走
   const P = TUNE.pull, SPEED = 0.85; // 速度尺最右端
   const VIEW = {
     home: ['', '陶藝小遊戲', () => `<div class="rows two"><button data-go="want"><div>指定顏色<small>先選想要的顏色，再猜是哪桶釉</small></div></button><button data-go="free"><div>自由做<small>沒有目標，也不打分數</small></div></button></div><div style="text-align:center;margin-top:6px"><button class="link" data-go="practice">只練拉坯</button></div>`],
     knead: ['練土', '練土', () => `${hint('土裡有氣泡。')}<button class="pad" data-k="pad">按住，認真揉</button><div class="row"><button class="btn" data-act="lazy">偷懶，直接拉坯</button></div>`],
     center: ['拉坯', '定中心', () => `${hint('按住左右拖，把土推回中線。')}${meter([50 - TUNE.center.zone / 0.2 * 50, TUNE.center.zone / 0.2 * 100], [[0, '偏左'], [50, '中線'], [100, '偏右']])}${prog}`],
-    pull: ['拉坯', '慢慢拉高', () => `${hint('按住往上滑，滑到頂再從下面接著滑。')}${meter([P.slow / SPEED * 100, (P.fast - P.slow) / SPEED * 100], [[0, '停'], [(P.slow + P.fast) / 2 / SPEED * 100, '剛好'], [100, '太快會塌']], [P.fast / SPEED * 100, 100 - P.fast / SPEED * 100])}${prog}`],
+    pull: ['拉坯', '慢慢拉高', () => `${hint('按住往上滑，滑到頂再從下面接著滑。')}${meter([P.slow / SPEED * 100, (P.fast - P.slow) / SPEED * 100], [[0, '停'], [(P.slow + P.fast) / 2 / SPEED * 100, '剛好'], [100, '太快會塌']], [P.fast / SPEED * 100, 100 - P.fast / SPEED * 100])}${prog}${enough}`],
     fall: ['拉坯', '塌了', () => hint('')],
     flip: ['拉坯', '翻過來', () => hint('')],
-    trim: ['拉坯', '修坯', () => { const T = TUNE.trim, x = (v) => (1 - v) * 100; return `${hint('按住修薄，到剛好就放開。')}${meter([x(T.okTop), (T.okTop - T.okBottom) * 100], [[0, '厚'], [x((T.okTop + T.okBottom) / 2), '剛好'], [100, '破']], [x(T.okBottom), T.okBottom * 100])}<button class="pad" data-k="pad">按住修坯</button>`; }],
-    trimmed: ['拉坯', '修坯', () => hint(g.hole ? '修過頭，破了一個洞。' : '厚薄剛好。')],
-    practiced: ['拉坯', '', () => `<div class="res"><h2>${g.collapsed ? '塌了' : g.hole ? '破了一個洞' : '拉好了'}</h2></div><p>${g.collapsed ? '往上拉得太快，碗壁撐不住。' : [g.skew > 0.02 ? `中心只定到 ${Math.round((1 - g.skew) * 100)}%，碗有點歪` : '中心有定好', Math.max(...g.bumps) > 0.3 ? '中途拉太快，鼓了一圈' : '碗壁很勻', g.hole ? '修坯修過頭' : ''].filter(Boolean).join('。') + '。'}</p><div class="row"><button class="btn fill" data-go="practice">再拉一個</button><button class="btn" data-go="home">回首頁</button></div>`],
+    trim: ['拉坯', '修坯', () => { const T = TUNE.trim, x = (v) => (1 - v) * 100; return `${hint('按住修薄，到剛好就放開。')}${meter([x(T.okTop), (T.okTop - T.okBottom) * 100], [[0, '厚'], [x((T.okTop + T.okBottom) / 2), '剛好'], [100, '破']], [x(T.okBottom), T.okBottom * 100])}<button class="pad" data-k="pad">按住修坯</button>${enough}`; }],
+    trimmed: ['拉坯', '修坯', () => hint(g.hole ? '修過頭，破了一個洞。' : g.wall > TUNE.trim.okTop ? '底還很厚，就這樣吧。' : '厚薄剛好。')],
+    practiced: ['拉坯', '', () => `<div class="res"><h2>${g.collapsed ? '塌了' : g.hole ? '破了一個洞' : '拉好了'}</h2></div><p>${g.collapsed ? '往上拉得太快，碗壁撐不住。' : [g.skew > 0.02 ? `中心只定到 ${Math.round((1 - g.skew) * 100)}%，碗有點歪` : '中心有定好', Math.max(...g.bumps) > 0.3 ? '中途拉太快，鼓了一圈' : '碗壁很勻', R.form(g.p) !== '碗' && `停在一半，做成了${R.form(g.p)}`, g.hole ? '修坯修過頭' : g.wall > TUNE.trim.okTop && '底沒修完'].filter(Boolean).join('。') + '。'}</p><div class="row"><button class="btn fill" data-go="practice">再拉一個</button><button class="btn" data-go="home">回首頁</button></div>`],
     want: ['上釉', '想要的顏色', () => `${hint('選一個，開窯時拿來比。')}<div class="sw">${GLAZES.map((z) => `<button data-want="${z.id}"><i style="background:${z.fit} url(${PHOTOS.tiles[z.id]}) center/cover"></i>${z.name}</button>`).join('')}</div>`],
     pick: ['上釉', '選一桶釉', () => `<div class="${g.free ? 'five' : ''}">${hint('圓點是燒之前的顏色，燒完會變。')}<div class="rows">${R.buckets(g).map((id) => `<button data-pick="${id}"><i class="dot" style="background:${glaze(id).raw}"></i><span>${glaze(id).mix}</span>${times(id)}</button>`).join('')}</div><button class="link" data-do="rules" style="margin-left:-12px">成分會變成什麼顏色？</button></div>`],
     method: ['上釉', '怎麼上釉', () => `${hint(glaze(g.glaze).mix)}<div class="rows two"><button data-method="dip"><div>浸泡<small>按住泡進桶裡，很快就變厚</small></div></button><button data-method="spray"><div>噴槍<small>上下移動慢慢噴，要自己噴勻</small></div></button></div>`],
     apply: ['上釉', '', () => { const T = TUNE.thick; return `${hint(g.method === 'dip' ? '按住泡著，放開就拿起來。' : '按住噴，上下移動噴勻。')}${meter([T.lo * 100, (T.hi - T.lo) * 100], [[0, '薄'], [(T.lo + T.hi) * 50, '剛好'], [100, '厚']])}${g.method === 'dip' ? '<button class="pad" data-k="pad">按住浸釉</button>' : '<button class="btn" data-act="glazed" data-k="done" style="margin-top:12px;min-height:58px">噴好了，進窯</button>'}`; }],
     coated: ['上釉', '進窯', () => hint('')],
-    fire: ['燒窯', '升溫', () => `${hint('讓指針跟著框往上走。')}<button class="pad" data-k="pad">按住加火</button>`],
-    cool: ['燒窯', '忍住', () => `${hint('還很燙。')}<button class="btn open" data-act="open" data-k="open" style="min-height:64px">開窯</button>`],
-    reveal: ['開窯', '', () => { const r = g.result; return `<div class="ends fade" data-k="ends"><span>${!g.free ? '想要的' : r.color === null ? '本來要做的' : '燒之前'}<small>${r.color === null ? '一個碗' : g.free ? '上釉的樣子' : glaze(g.want).name}</small></span><span>燒出來的<small>${r.color === null ? '一坨土' : g.free ? glaze(g.glaze).name : `相似 ${r.sim}%`}</small></span></div><div class="fade" data-k="name"><div class="res"><h2>${r.title}</h2>${r.score != null ? `<b>${r.score}<small>分</small></b>` : ''}</div><p>${r.why}</p>${r.color ? `<div class="facts"><span>${glaze(g.glaze).mix}</span><span>最高 ${Math.round(g.peak)}°C</span></div>` : ''}</div><div class="row fade" data-k="btns"><button class="btn fill" data-go="again">再一窯</button><button class="btn" data-do="card">作品卡</button><button class="btn" data-go="home" style="flex:0 0 72px">首頁</button></div><input class="vh" type="range" min="0" max="100" value="50" aria-label="左右比較" data-k="range">`; }],
+    fire: ['燒窯', '升溫', () => `${hint('')}${prog}<button class="pad" data-k="pad">按住加火</button>`],
+    stoke: ['燒窯', '還沒熟', () => `${hint(g.peak < 300 ? '火熄了，釉還是生的。' : `只燒到 ${Math.round(g.peak)}°C，釉還沒熟。`)}<div class="row"><button class="btn fill" data-act="more">再添一次柴</button><button class="btn" data-act="enough">就這樣吧</button></div>`],
+    cool: ['燒窯', '忍住', () => `${hint('')}${meter([0, 0], [[0, '很穩'], [100, '會裂']], [70, 30])}<button class="pad" data-k="pad">按住，開一條縫</button>`],
+    ping: ['燒窯', '裂了', () => hint(`啪。縫開太久，${R.form(g.p)}裂了。`)],
+    cooled: ['燒窯', '涼了', () => `${hint('可以開窯了。')}<button class="btn fill" data-act="open" data-k="open" style="min-height:64px">開窯</button>`],
+    reveal: ['開窯', '', () => { const r = g.result; return `<div class="ends fade" data-k="ends"><span>${!g.free ? '想要的' : r.color === null ? '本來要做的' : '燒之前'}<small>${r.color === null ? '一個碗' : g.free ? '上釉的樣子' : glaze(g.want).name}</small></span><span>燒出來的<small>${r.color === null ? '一坨土' : g.free ? glaze(g.glaze).name : `相似 ${r.sim}%`}</small></span></div><div class="fade" data-k="name"><div class="res"><h2>${r.title}</h2>${r.score != null ? `<b>${r.score}<small>分</small></b>` : ''}</div><p>${r.why}</p>${r.parts ? `<div class="facts">${r.parts.map(([k, t, n]) => `<span${n > 2 ? ' class="bad"' : ''}><small>${k}</small>${t}${n ? `<b>−${n}</b>` : ''}</span>`).join('')}</div>` : ''}</div><div class="row fade" data-k="btns"><button class="btn fill" data-go="again">再一窯</button><button class="btn" data-do="card">作品卡</button><button class="btn" data-go="home" style="flex:0 0 72px">首頁</button></div><input class="vh" type="range" min="0" max="100" value="50" aria-label="左右比較" data-k="range">`; }],
   };
   function show(p) {
     phase = p; since = 0; touched = false; const v = VIEW[p]; app.dataset.phase = p; $('beat').textContent = v[0]; $('title').textContent = p === 'apply' ? (g.method === 'dip' ? '浸釉' : '噴釉') : p === 'pick' && g.want ? `想燒出${glaze(g.want).name}` : v[1]; say.textContent = '';
     foot.innerHTML = v[2](); el = {}; foot.querySelectorAll('[data-k]').forEach((n) => (el[n.dataset.k] = n)); say.classList.remove('on');
-    $('gauge').hidden = !(p === 'fire' || p === 'cool'); $('band').hidden = p !== 'fire'; $('safe').style.display = p === 'cool' ? '' : 'none'; $('book').style.visibility = ['home', 'knead', 'want', 'pick', 'method', 'practiced', 'reveal'].includes(p) ? '' : 'hidden';
+    $('gauge').hidden = !KILN.has(p); $('band').hidden = p !== 'fire'; $('safe').style.display = p === 'cool' || p === 'cooled' ? '' : 'none'; $('needle').classList.remove('hot'); $('book').style.visibility = ['home', 'knead', 'want', 'pick', 'method', 'practiced', 'reveal'].includes(p) ? '' : 'hidden';
     $('ghost').className = games < 3 && { center: 'lr', pull: 'up' }[p] || ''; $('mist').style.opacity = 0; $('cutline').style.opacity = 0; $('steam').style.opacity = 0;
     if (p === 'knead') $('bubbles').innerHTML = [[-46, -14], [30, -40], [52, 12], [-12, 22], [-64, 26], [12, -6]].map(([x, y]) => `<i style="left:${x}px;top:${y}px;--dx:${x * 0.9}px;--dy:${y - 60}px"></i>`).join(''); else $('bubbles').innerHTML = '';
     if (p === 'reveal') { cut = 1; games++; entry = LOG.add(g, photo(320, 300, 5.4).toDataURL('image/jpeg', 0.82)); el.range.oninput = () => { touched = true; cut = el.range.value / 100; }; }
-    if (p === 'pull') navigator.vibrate?.(12); if (p === 'fall' || (p === 'trimmed' && g.hole)) navigator.vibrate?.([30, 40, 60]);
+    if (p === 'pull') navigator.vibrate?.(12); if (p === 'fall' || p === 'ping' || (p === 'trimmed' && g.hole)) navigator.vibrate?.([30, 40, 60]);
     layout();
   }
-  const GRACE = 0.9; // 剛換成冷卻時，手可能還在按「加火」的節奏，這段時間不接受開窯
-  const BRIEF = new Set(['fall', 'flip', 'trimmed', 'coated']); // 短暫的過場：操作區維持原來的高度，畫面不跳
+  const GRACE = 0.4; // 剛涼的時候，手可能還在按「開一條縫」，這段時間不接受開窯
+  const KILN = new Set(['fire', 'stoke', 'cool', 'ping', 'cooled']);
+  const BRIEF = new Set(['fall', 'flip', 'trimmed', 'coated', 'ping']); // 短暫的過場：操作區維持原來的高度，畫面不跳
   function layout() { if (BRIEF.has(phase)) { foot.style.minHeight = keep + 'px'; } else { foot.style.minHeight = ''; keep = foot.offsetHeight; } W = app.clientWidth; H = app.clientHeight; stage.resize(W, H, Math.min(2, devicePixelRatio || 1)); avail = [phase === 'reveal' ? 100 : 60, H - foot.offsetHeight - 40]; const gz = $('gauge').style; gz.top = '104px'; gz.height = H - foot.offsetHeight - 40 - 104 + 'px'; say.style.top = H * 0.31 + 'px'; if (el.ends) el.ends.style.top = 64 - foot.offsetTop + 'px'; }
   addEventListener('resize', layout);
 
   // ── 流程
-  function start(mode) { g = R.newGame(LOG.read().count + 1, { free: mode === 'free', practice: mode === 'practice' }); shown = { p: 0, frac: shown.frac, dip: 0, opened: 0 }; if (mode === 'practice') { g.phase = 'center'; } g.mode = mode; show(g.phase); }
+  function start(mode) { g = R.newGame(LOG.read().count + 1, { free: mode === 'free', practice: mode === 'practice' }); shown = { p: 0, frac: shown.frac, dip: 0, vent: 0 }; if (mode === 'practice') { g.phase = 'center'; } g.mode = mode; show(g.phase); }
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || (e.detail && b !== pressedOn)) return; const d = b.dataset; // 按下和放開要在同一顆按鈕上才算
     if (b.id === 'book') return openBook(); if (d.do === 'card') return openCard(); if (d.do === 'rules') return openRules();
@@ -612,24 +664,24 @@ window.PHOTOS = {
     const per = (d) => 2 * d * Math.tan(0.25) / Math.min(fw, fh), room = frac == null ? (avail[1] - avail[0]) * 0.86 : fh * 0.8, d = Math.max(dist, dist * (tall / per(dist)) / room), pitch = 0.38, f = frac ?? shown.frac; return { dist: d, pitch, y: midY - (0.5 - f) * fh * per(d) / Math.cos(pitch), per: per(d) };
   }
   // ── 作品的樣子
-  const RISE = 0.17, still = [0, 0];
+  const RISE = 0.17, tall = (gg) => lerp(RISE, 1, gg.p), slim = (gg) => clamp((1 - gg.wall) / (1 - TUNE.trim.okTop)), made = (gg) => bowl({ p: tall(gg), trim: slim(gg), bumps: gg.bumps });
   const raw = () => ({ clay: COL.raw, wet: 1, rings: 1 });
   function finished(gg, t = 1) { // 燒出來的樣子，t 是缺陷演出的進度
     const r = gg.result; if (r.color === null) return { prof: bowl({ p: lerp(RISE, 1, gg.p), trim: 0, bumps: gg.bumps, sag: 0.95 }), sag: 0.95, ...raw(), wet: 0.4 };
     const z = glaze(gg.glaze), th = Math.max(r.thick, 0.05), f = (n) => r.faults.includes(n), ok = !gg.hot && !f('raw');
-    return { prof: bowl({ p: 1, trim: 1, bumps: gg.bumps }), ecc: [gg.skew * 0.16, -gg.skew * 0.08], clay: COL.fired, rings: 0.4, glazed: 1, glz: lin(r.color), coat: gg.coat.map((c) => clamp(c / th * 0.55)), gloss: f('raw') ? 0 : z.gloss, crackle: ok ? z.crackle : 0, chalk: f('raw') ? 0.8 : 0, hole: f('hole') ? 1 : 0, crack: f('crack') ? 0.78 * t : 0, cold: f('cold') ? 0.72 * Math.min(1, t * 3) : 0, run: f('run') ? t : 0, pud: lin(r.color), boom: f('burst') ? Math.max(0.001, t) : 0, spin: -0.1, foot: 0.13 };
+    return { prof: made(gg), ecc: [gg.skew * 0.16, -gg.skew * 0.08], clay: COL.fired, rings: 0.4, glazed: 1, glz: lin(r.color), coat: gg.coat.map((c) => clamp(c / th * 0.55)), gloss: f('raw') ? 0 : z.gloss, crackle: ok ? z.crackle : 0, chalk: f('raw') ? 0.8 : 0, hole: f('hole') ? 1 : 0, crack: f('crack') ? 0.78 * t : 0, cold: f('cold') ? 0.72 * Math.min(1, t * 3) : 0, run: f('run') ? t : 0, pud: lin(r.color), boom: f('burst') ? Math.max(0.001, t) : 0, spin: -0.1, foot: 0.13 };
   }
   function wanted(gg) { // 對比的另一邊：想要的顏色；自由做時是燒之前的樣子
     if (gg.result.color === null) return { prof: bowl({ p: 1, trim: 0.0 }), ...raw(), wet: 0.3, spin: -0.1 };
     const base = { prof: bowl({ p: 1, trim: 1 }), clay: COL.fired, rings: 0.4, glazed: 1, coat: new Float32Array(16).fill(0.55), spin: -0.1, foot: 0.13 };
-    if (gg.free) return { ...base, prof: bowl({ p: 1, trim: 1, bumps: gg.bumps }), ecc: [gg.skew * 0.16, -gg.skew * 0.08], clay: COL.bisque, glz: lin(glaze(gg.glaze).raw), gloss: 0 };
+    if (gg.free) return { ...base, prof: made(gg), ecc: [gg.skew * 0.16, -gg.skew * 0.08], clay: COL.bisque, glz: lin(glaze(gg.glaze).raw), gloss: 0 };
     const z = glaze(gg.want); return { ...base, glz: lin(z.fit), gloss: z.gloss, crackle: z.crackle };
   }
   const setOn = (o, extra) => { const objs = [o]; if (o.run) objs.unshift({ prof: SHELF, mat: 4, foot: 0.45, run: o.run, pud: o.pud, rings: 0.2 }); return { bg: { kind: 5, ground: [0, 0.8] }, objs, ...extra }; };
   let shot = null; function photo(w, h, dist) { shot ||= Stage(document.createElement('canvas')); shot.resize(w, h, 1); const o = finished(g); shot.draw(setOn(o, { cam: cam(dist, 0.5, 1.5, w, h, 0.52) })); return shot.canvas; }
 
   // ── 每一格畫面
-  const TAUNT = [[0.7, '好了沒？'], [2.0, '看一眼就好。'], [3.3, '開一條縫不算吧？'], [4.6, '應該可以了吧。']];
+  const TAUNT = [[0.7, '好了沒？'], [2.0, '看一眼就好。'], [3.3, '再開一下下就好。'], [4.6, '應該可以了吧。']];
   function scene(dt) {
     since += dt; const target = (avail[0] + (avail[1] - avail[0]) / 2) / H; shown.frac += (target - shown.frac) * (phase === 'home' && since < 0.1 ? 1 : 1 - Math.exp(-dt * 6));
     const bg = { kind: 5, ground: [0, 0.9] }, batt = (o = {}) => ({ prof: SHELF, mat: 4, foot: 0.72, rings: 1, spin, ...o }); let v;
@@ -638,32 +690,33 @@ window.PHOTOS = {
     else if (['center', 'pull', 'fall'].includes(phase)) {
       spin += dt * (phase === 'fall' ? 9 * Math.max(0, 1 - since) : 9); const c = cam(6.9, 0.5, 1.95), toW = H * c.per; let x = 0, sag = 0, thin = 0, e = g.skew * 0.12; shown.p += ((phase === 'center' ? 0 : lerp(RISE, 1, g.p)) - shown.p) * (1 - Math.exp(-dt * 9));
       if (phase === 'center') { x = g.off * toW + Math.cos(spin) * Math.abs(g.off) * toW * 0.14; e = Math.abs(g.off) * 0.9; el.pin.style.left = pct(0.5 + g.off / 0.4); el.prog.style.transform = `scaleX(${g.gauge})`; el.hint.textContent = !touched ? '按住左右拖，把土推回中線。' : !inp.down ? '手別離開，按住左右拖。' : Math.abs(g.off) < TUNE.center.zone ? '對，穩住。' : g.off > 0 ? '往左推。' : '往右推。'; }
-      if (phase === 'pull') { sag = g.strain * 0.16 * (1 + 0.4 * Math.sin(spin * 2)); thin = g.strain * 0.9; touchY = inp.down ? clamp(0.12 + (downY - inp.y) / 0.42 * 0.85, 0.1, 0.97) : null; const hot = g.strain > 0.12; el.pin.style.left = pct(g.speed / SPEED); el.pin.classList.toggle('hot', hot); el.prog.style.transform = `scaleX(${g.p})`; el.hint.textContent = hot ? '太快了，慢一點。' : g.p === 0 ? '按住往上滑，滑到頂再從下面接著滑。' : inp.down ? (g.speed < P.slow ? '可以再快一點。' : '就是這個速度。') : '從下面接著往上滑。'; if (Math.abs(inp.y - downY) > 0 && !inp.down) touchY = null; }
+      if (phase === 'pull') { sag = g.strain * 0.16 * (1 + 0.4 * Math.sin(spin * 2)); thin = g.strain * 0.9; touchY = inp.down ? clamp(0.12 + (downY - inp.y) / 0.42 * 0.85, 0.1, 0.97) : null; const hot = g.strain > 0.12; el.pin.style.left = pct(g.speed / SPEED); el.pin.classList.toggle('hot', hot); el.prog.style.transform = `scaleX(${g.p})`; el.hint.textContent = hot ? '太快了，慢一點。' : g.p === 0 ? '按住往上滑，滑到頂再從下面接著滑。' : inp.down ? (g.speed < P.slow ? '可以再快一點。' : '就是這個速度。') : '從下面接著往上滑。'; if (Math.abs(inp.y - downY) > 0 && !inp.down) touchY = null; el.enough.style.visibility = g.p >= TUNE.enough ? '' : 'hidden'; const k = R.form(g.p), t = k === '碗' ? '就這樣吧' : `就這樣，做成${k}`; if (el.enough.textContent !== t) el.enough.textContent = t; }
       if (phase === 'fall') { sag = lerp(0.16, 0.95, ss(0, 0.8, since)); touchY = null; }
       v = { bg, cam: c, objs: [batt({ foot: 0.8, sh: [x, 0] }), { prof: bowl({ p: shown.p, trim: 0, bumps: g.bumps, touch: phase === 'pull' ? touchY : null, sag: phase === 'fall' ? sag : sag * 0.6 }), ...raw(), spin, sag, thin, off: [x, 0, 0], ecc: [e, 0] }] };
     }
     else if (['flip', 'trim', 'trimmed'].includes(phase)) {
       const cut2 = clamp((1 - g.wall) / 0.72), a = phase === 'flip' ? Math.PI * ss(0.1, 0.8, since) : Math.PI, lift = phase === 'flip' ? 0.7 * Math.sin(Math.PI * ss(0, 0.9, since)) : 0; const face = -Math.PI / 2 - 1.28;
       if (phase === 'trimmed' && g.hole) { const d = Math.atan2(Math.sin(face - spin), Math.cos(face - spin)); spin += d * (1 - Math.exp(-dt * 9)); } else spin += dt * (phase === 'trim' ? (inp.down ? 8 : 3) : 2);
-      v = { bg, cam: cam(6.9, 0.5, 1.95), objs: [batt({ foot: 1.0 }), { prof: bowl({ p: 1, trim: phase === 'flip' ? 0 : cut2, bumps: g.bumps }), clay: COL.leather, wet: 0.12, rings: 0.8, spin, tilt: a, lift, thin: ss(TUNE.trim.okBottom + 0.03, TUNE.trim.hole, g.wall) * 0.8, hole: g.hole ? 1 : 0, ecc: [g.skew * 0.16, 0] }] };
+      v = { bg, cam: cam(6.9, 0.5, 1.95), objs: [batt({ foot: 1.0 }), { prof: bowl({ p: tall(g), trim: phase === 'flip' ? 0 : cut2, bumps: g.bumps }), clay: COL.leather, wet: 0.12, rings: 0.8, spin, tilt: a, lift, thin: ss(TUNE.trim.okBottom + 0.03, TUNE.trim.hole, g.wall) * 0.8, hole: g.hole ? 1 : 0, ecc: [g.skew * 0.16, 0] }] };
       if (phase === 'trim') { el.pin.style.left = pct(1 - g.wall); el.pin.classList.toggle('hot', g.wall < TUNE.trim.okBottom); el.hint.textContent = g.wall < TUNE.trim.okBottom ? '太薄了，快放開！' : g.wall < TUNE.trim.okTop ? '剛好，放開。' : !inp.down && g.wall < 1 ? '還有點厚，再修一下。' : '按住修薄，到剛好就放開。'; }
     }
-    else if (['want', 'pick', 'method'].includes(phase)) { spin += dt * 0.35; const x = 0.3; v = { bg: { kind: 5, ground: [x, 0.75] }, cam: cam(7.2, 0.5, 1.6), objs: [{ prof: bowl({ p: 1, trim: 1, bumps: g.bumps }), clay: COL.bisque, rings: 0.7, spin, hole: g.hole ? 1 : 0, off: [x, 0, 0], ecc: [g.skew * 0.16, 0] }] }; }
+    else if (['want', 'pick', 'method'].includes(phase)) { spin += dt * 0.35; const x = 0.3; v = { bg: { kind: 5, ground: [x, 0.75] }, cam: cam(7.2, 0.5, 1.6), objs: [{ prof: made(g), clay: COL.bisque, rings: 0.7, spin, hole: g.hole ? 1 : 0, off: [x, 0, 0], ecc: [g.skew * 0.16, 0] }] }; }
     else if (phase === 'apply' || phase === 'coated') {
       const dip = g.method === 'dip', z = glaze(g.glaze), wantDip = phase === 'apply' && dip && inp.down && g.dipping ? 1 : 0; shown.dip += (wantDip - shown.dip) * (1 - Math.exp(-dt * 9)); spin += dt * (dip ? 0.3 : 3.2); const y = dip ? lerp(1.35, -0.25, shown.dip) : 0, th = R.thickness(g);
-      const pot = { prof: bowl({ p: 1, trim: 1, bumps: g.bumps }), clay: COL.bisque, rings: 0.6, glazed: 1, glz: lin(z.raw), coat: g.coat, gloss: 0.25, spin, hole: g.hole ? 1 : 0, off: [0, y, 0], ecc: [g.skew * 0.16, 0], foot: 0.13 };
+      const pot = { prof: made(g), clay: COL.bisque, rings: 0.6, glazed: 1, glz: lin(z.raw), coat: g.coat, gloss: 0.25, spin, hole: g.hole ? 1 : 0, off: [0, y, 0], ecc: [g.skew * 0.16, 0], foot: 0.13 };
       v = { bg: { kind: 5, ground: [0, dip ? 1.6 : 0.9] }, cam: dip ? cam(9.0, 1.1, 2.9) : cam(6.9, 0.5, 1.95), objs: dip ? [{ prof: TUB, mat: 2 }, { prof: LIQUID, mat: 3, glz: lin(z.raw), off: [0, 0.72, 0] }, pot] : [batt({ foot: 0.5 }), pot] };
       if (phase === 'apply') {
         el.pin.style.left = pct(th); el.hint.textContent = th === 0 ? (dip ? '按住泡著，放開就拿起來。' : '按住噴，上下移動噴勻。') : th < TUNE.thick.lo ? '還很薄。' : th <= TUNE.thick.hi ? (dip ? '厚薄剛好，放開。' : '厚薄剛好。') : '太厚了。';
-        if (!dip) { const m = $('mist').style, px = 1 / v.cam.per; m.opacity = inp.down ? 0.75 : 0; m.background = `linear-gradient(90deg,${z.raw},${z.raw}00)`; m.left = W / 2 + 0.2 * px + 'px'; m.top = shown.frac * H + (0.5 - g.sprayY) * 1.02 * px * 0.93 + 'px'; el.done.classList.toggle('fill', th >= TUNE.thick.lo); }
+        if (!dip) { const m = $('mist').style, px = 1 / v.cam.per; m.opacity = inp.down ? 0.75 : 0; m.background = `linear-gradient(90deg,${z.raw},${z.raw}00)`; m.left = W / 2 + 0.2 * px + 'px'; m.top = shown.frac * H + (0.5 - g.sprayY) * 1.02 * px * 0.93 + 'px'; el.done.classList.toggle('fill', th >= TUNE.thick.lo); const t = th < 0.02 ? '不上釉，直接進窯' : '噴好了，進窯'; if (el.done.textContent !== t) el.done.textContent = t; }
       }
     }
-    else if (phase === 'fire' || phase === 'cool') {
+    else if (KILN.has(phase)) {
       const hot = clamp((g.temp - 250) / 950), z = glaze(g.glaze), shake = phase === 'fire' ? clamp(g.over / 2) * 0.012 * Math.sin(since * 60) : 0;
-      const K = kiln(hot); v = { ...K, time: since, objs: [{ prof: bowl({ p: 1, trim: 1, bumps: g.bumps }), clay: COL.bisque, glazed: 1, glz: lin(z.raw), coat: g.coat, hole: g.hole ? 1 : 0, spin: -0.1, hot, amb: phase === 'fire' ? lerp(0.5, 0.25, hot) : lerp(0.12, 0.25, hot), off: [shake + K.x, 0, 0], ecc: [g.skew * 0.16, 0] }] };
+      shown.vent += ((g.venting && phase === 'cool' ? 1 : 0) - shown.vent) * (1 - Math.exp(-dt * 8)); const K = kiln(hot); $('steam').style.opacity = shown.vent * 0.16; v = { ...K, time: since, objs: [{ prof: made(g), clay: COL.bisque, glazed: 1, glz: lin(z.raw), coat: g.coat, hole: g.hole ? 1 : 0, cold: phase === 'ping' ? 0.72 * Math.min(1, since * 4) : 0, spin: -0.1, hot, amb: phase === 'fire' ? lerp(0.5, 0.25, hot) : lerp(0.12, 0.25, hot), off: [shake + K.x, 0, 0], ecc: [g.skew * 0.16, 0] }] };
       const y = (t) => pct(1 - t / 1320); $('needle').style.top = y(g.temp); $('deg').textContent = `${Math.round(g.temp)}°C`;
-      if (phase === 'fire') { const b = R.band(g.t), over = g.temp > b.hi; $('band').style.top = y(b.hi); $('band').style.height = pct((b.hi - b.lo) / 1320); $('needle').classList.toggle('hot', over); el.hint.textContent = g.hot ? '過頭了。' : over ? `太燙了，放開（${g.over.toFixed(1)}／2 秒）` : g.temp < b.lo ? '不夠熱，按住加火。' : '跟得很好。'; }
-      else { $('needle').classList.remove('hot'); $('safe').style.top = y(200); const ok = g.temp <= 200, s = TAUNT.filter(([t]) => since > t && since < t + 1.1).pop(); el.hint.textContent = ok ? '涼了，可以開窯。' : '還很燙，現在開會裂。'; el.open.style.opacity = ss(0.3, GRACE, since); el.open.classList.toggle('open', !ok); el.open.classList.toggle('fill', ok); if (s) say.textContent = s[1]; say.classList.toggle('on', !!s && !ok); }
+      if (phase === 'fire') { const F = TUNE.fire, b = R.band(g.t, g.again), over = g.temp > b.hi, end = g.again ? F.again : F.end, left = Math.max(0, end - g.t); $('band').style.top = y(b.hi); $('band').style.height = pct((b.hi - b.lo) / 1320); $('needle').classList.toggle('hot', over); el.prog.style.transform = `scaleX(${left / end})`; el.pad.textContent = g.begun ? `按住加火（剩 ${Math.ceil(left)} 秒）` : '按住加火'; el.hint.textContent = !g.begun ? (g.again ? '最後一次，燒進框裡就熟了。' : '按住升溫，放開降溫，跟著框走。') : g.hot ? '過頭了。' : over ? (g.temp > R.band(F.end).hi ? `太燙了，放開（${g.over.toFixed(1)}／2 秒）` : '太快了，放開。') : g.temp < b.lo ? '不夠熱，按住加火。' : g.t > F.path[3][0] ? '穩住這個溫度。' : '跟得很好。'; }
+      else if (phase === 'cooled') { $('safe').style.top = y(200); say.classList.remove('on'); el.open.style.opacity = ss(0.1, GRACE, since); }
+      else if (phase === 'cool') { $('safe').style.top = y(200); const tight = g.tense > 0.7, s = TAUNT.filter(([t]) => since > t && since < t + 1.1).pop(); el.pin.style.left = pct(g.tense); el.pin.classList.toggle('hot', tight); el.hint.textContent = tight ? '快裂了，放開！' : g.venting ? '涼得很快，也開始繃緊了。' : g.tense > 0 ? '讓它緩一緩。' : '等它慢慢涼，或開一條縫涼快一點。'; if (s) say.textContent = s[1]; say.classList.toggle('on', !!s); }
     }
     else v = reveal(dt);
     const pads = foot.querySelector('.pad'); if (pads) pads.classList.toggle('on', inp.down); const gh = $('ghost').style; gh.left = '58%'; gh.top = shown.frac * H + 'px'; $('bubbles').style.top = shown.frac * H + 'px'; for (const s of Array.isArray(v) ? v : [v]) stage.draw(s);
@@ -677,7 +730,7 @@ window.PHOTOS = {
 
   // 開窯：窯門光 → 蒸氣 → 對比線掃過來 → 缺陷 → 稱號。之後對比線可以自由拖
   function reveal(dt) {
-    if (phase === 'practiced') { spin += dt * 0.8; return { bg: { kind: 5, ground: [0, 0.9] }, cam: cam(6.6, 0.45, 1.7), objs: [{ prof: bowl({ p: g.collapsed ? lerp(RISE, 1, g.p) : 1, trim: g.collapsed ? 0 : 1, bumps: g.bumps, sag: g.collapsed ? 0.95 : 0 }), sag: g.collapsed ? 0.95 : 0, clay: COL.leather, rings: 0.8, wet: 0.1, spin, hole: g.hole ? 1 : 0, ecc: [g.skew * 0.16, 0] }] }; }
+    if (phase === 'practiced') { spin += dt * 0.8; return { bg: { kind: 5, ground: [0, 0.9] }, cam: cam(6.6, 0.45, 1.7), objs: [{ prof: bowl({ p: tall(g), trim: g.collapsed ? 0 : slim(g), bumps: g.bumps, sag: g.collapsed ? 0.95 : 0 }), sag: g.collapsed ? 0.95 : 0, clay: COL.leather, rings: 0.8, wet: 0.1, spin, hole: g.hole ? 1 : 0, ecc: [g.skew * 0.16, 0] }] }; }
     const flop = g.result.color === null, t = since + (flop ? 1.5 : 0), c = cam(5.5, 0.5, 1.5); $('steam').style.opacity = flop ? 0 : ss(0.5, 1.2, t) * (1 - ss(1.5, 2.5, t));
     for (const [k, a] of [['ends', 1.9], ['name', 4.2], ['btns', 5.0]]) el[k].classList.toggle('in', t > a);
     if (t < 1.35 && !flop) { const o = finished(g, 0); const K = kiln(0.35 * (1 - ss(0, 1, t)), 1 + 0.25 * ss(0, 1.3, t)); return { ...K, time: t, objs: [{ ...o, off: [K.x, 0, 0], amb: lerp(0.12, 0.7, ss(0, 1.1, t)) }] }; }
@@ -695,7 +748,7 @@ window.PHOTOS = {
     dlg.querySelector('[data-save]').onclick = async () => { if (!f) return; if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }; }
 
   // ── 主迴圈：規則固定每秒 60 步，畫面跟著螢幕更新率
-  let last = 0, acc = 0; const DT = 1 / 60, LIVE = new Set(['knead', 'center', 'pull', 'fall', 'flip', 'trim', 'trimmed', 'apply', 'coated', 'fire', 'cool']);
+  let last = 0, acc = 0; const DT = 1 / 60, LIVE = new Set(['knead', 'center', 'pull', 'fall', 'flip', 'trim', 'trimmed', 'apply', 'coated', 'fire', 'cool', 'ping']);
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
     if (!dlg.open && !document.hidden) {
